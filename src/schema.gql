@@ -1,0 +1,95 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Auth {
+  id: ID!
+  username: String!
+  email: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type RegisterResponse {
+  """Muvaffaqiyatli xabar"""
+  message: String!
+}
+
+type AuthResponse {
+  access_token: String!
+}
+
+type LoginResponse {
+  """Muvaffaqiyatli xabar"""
+  message: String!
+}
+
+type ForgotPasswordResponse {
+  message: String!
+}
+
+type Query {
+  auth(id: Int!): Auth!
+}
+
+type Mutation {
+  createAuth(createAuthInput: CreateAuthInput!): RegisterResponse!
+  verifyAuth(verifyAuthInput: VerifyAuthInput!): AuthResponse!
+  loginAuth(loginAuthInput: LoginAuthInput!): LoginResponse!
+  forgotPassword(forgotPasswordInput: ForgotPasswordInput!): ForgotPasswordResponse!
+  resetPassword(resetPasswordInput: ResetPasswordInput!): ForgotPasswordResponse!
+  updateAuth(updateAuthInput: UpdateAuthInput!): Auth!
+  removeAuth(id: Int!): Auth!
+}
+
+"""Foydalanuvchini ro‘yxatdan o‘tkazish ma’lumotlari"""
+input CreateAuthInput {
+  """Foydalanuvchi nomi"""
+  username: String! = "username1111"
+
+  """Elektron pochta manzili"""
+  email: String! = "email1111@gmail.com"
+
+  """Foydalanuvchi paroli"""
+  password: String! = "1111111"
+}
+
+input VerifyAuthInput {
+  email: String!
+  otp: String!
+}
+
+input LoginAuthInput {
+  """Foydalanuvchi emaili"""
+  email: String!
+
+  """Foydalanuvchi paroli"""
+  password: String!
+}
+
+input ForgotPasswordInput {
+  email: String!
+}
+
+input ResetPasswordInput {
+  email: String!
+  otp: String!
+  newPassword: String!
+}
+
+input UpdateAuthInput {
+  """Foydalanuvchi nomi"""
+  username: String = "username1111"
+
+  """Elektron pochta manzili"""
+  email: String = "email1111@gmail.com"
+
+  """Foydalanuvchi paroli"""
+  password: String = "1111111"
+  id: Int!
+}
